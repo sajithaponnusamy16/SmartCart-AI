@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart AI — Luxe Beauty &amp; Cosmetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Top Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Complimentary Standard Shipping on Orders $50+</span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span>Use <strong>GLOW15</strong> for 15% Off or <strong>WELCOME10</strong> for 10% Off</span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span id="announcementCount">264+ Curated Beauty Essentials</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand-logo" id="logoHomeLink">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <strong>SmartCart</strong> <em class="brand-ai">AI</em>
+          <small class="brand-sub">LUXE BEAUTY &amp; COSMETICS</small>
+        </span>
+      </a>
+
+      <form class="header-search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Search beauty products, brands, or ingredients</label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search 264+ serums, lipsticks, brands, or ingredients..."
+          autocomplete="off"
+        >
+        <button type="submit" class="btn-search" aria-label="Search catalog">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button type="button" class="action-pill ai-pill" id="openAiBtn">
+          <span aria-hidden="true">✨</span>
+          <span>AI Concierge</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <span aria-hidden="true">♡</span>
+          <span class="action-label">Wishlist</span>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openAccountBtn" aria-label="Open account">
+          <span aria-hidden="true">👤</span>
+          <span class="action-label" id="accountBtnLabel">Sign In</span>
+        </button>
+
+        <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Open shopping bag">
+          <span aria-hidden="true">🛍</span>
+          <span class="action-label">Bag</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Navigation Bar -->
+    <nav class="category-nav" aria-label="Primary categories">
+      <div class="container category-nav-inner">
+        <div class="nav-links" id="topCategoryLinks">
+          <button type="button" class="nav-cat active" data-category="">Shop All</button>
+          <button type="button" class="nav-cat" data-category="Skincare">Skincare</button>
+          <button type="button" class="nav-cat" data-category="Makeup">Makeup</button>
+          <button type="button" class="nav-cat" data-category="Fragrance">Fragrance</button>
+          <button type="button" class="nav-cat" data-category="Hair & Body">Hair &amp; Body</button>
+          <button type="button" class="nav-cat" data-sale="true">Beauty Deals</button>
+        </div>
+        <button type="button" class="nav-admin-btn hidden" id="toggleAdminViewBtn">
+          ⚙ Admin Dashboard
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="storefrontMain">
+    <!-- Hero Editorial Banner -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">CURATED LUXURY • POWERED BY REAL CATALOG AI</span>
+          <h1>Discover Your Ritual Across 12 Iconic Beauty Houses</h1>
+          <p>
+            Explore 264+ dermatologist-loved skincare essentials, iconic lip &amp; cheek formulas,
+            and signature fragrances—paired with an AI Beauty Concierge connected directly to live inventory.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalogSection" class="btn btn-primary">Shop Collection</a>
+            <button type="button" class="btn btn-secondary" id="heroAskAiBtn">
+              ✨ Build My AI Routine
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong id="heroProductCount">264</strong>
+              <span>Authentic Products</span>
+            </div>
+            <div>
+              <strong id="heroBrandCount">12</strong>
+              <span>Global Beauty Brands</span>
+            </div>
+            <div>
+              <strong>4.6 ★</strong>
+              <span>Verified Avg Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card card-a">
+            <span class="mini-tag">Bestseller</span>
+            <strong>Soft Pinch Liquid Blush</strong>
+            <small>Rare Beauty • $23.00</small>
+          </div>
+          <div class="showcase-card card-b">
+            <span class="mini-tag">Skincare Icon</span>
+            <strong>Magic Cream Moisturizer</strong>
+            <small>Charlotte Tilbury • 10% Off</small>
+          </div>
+          <div class="showcase-card card-c">
+            <span class="mini-tag">AI Matched</span>
+            <strong>Hyalu B5 Pure Serum</strong>
+            <small>La Roche-Posay • Sensitive</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Iconic Brands Strip -->
+    <section class="brands-strip-section" aria-label="Shop by brand">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop by Iconic Brand</h2>
+            <p>12 curated houses, each with 22 signature formulations</p>
+          </div>
+          <button type="button" class="link-btn" id="resetBrandStripBtn">View All Brands</button>
+        </div>
+        <div class="brands-rail" id="brandsRail"></div>
+      </div>
+    </section>
+
+    <!-- Catalog Workspace: Filter Sidebar + Product Grid -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container catalog-layout">
+        <!-- Mobile Filter Overlay Backdrop -->
+        <aside class="filters-panel" id="filtersPanel" aria-label="Product filters">
+          <div class="filters-header">
+            <h3>Refine Selection</h3>
+            <div class="filters-header-actions">
+              <button type="button" class="link-btn" id="clearAllFiltersBtn">Reset</button>
+              <button type="button" class="close-mobile-filters" id="closeMobileFiltersBtn" aria-label="Close filters">✕</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Category</h4>
+            <div class="filter-options" id="filterCategories"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Brands (12)</h4>
+            <div class="filter-scroll-list" id="filterBrands"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Price Range ($)</h4>
+            <div class="price-inputs">
+              <label>
+                <span>Min</span>
+                <input type="number" id="minPriceInput" min="0" step="1" placeholder="0">
+              </label>
+              <label>
+                <span>Max</span>
+                <input type="number" id="maxPriceInput" min="0" step="1" placeholder="450">
+              </label>
+            </div>
+            <div class="price-presets">
+              <button type="button" class="chip-btn" data-min="" data-max="25">Under $25</button>
+              <button type="button" class="chip-btn" data-min="25" data-max="50">$25 – $50</button>
+              <button type="button" class="chip-btn" data-min="50" data-max="">Luxury $50+</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Skin Type</h4>
+            <select id="skinTypeSelect" class="select-input">
+              <option value="">All Skin Types</option>
+              <option value="Dry">Dry</option>
+              <option value="Oily">Oily</option>
+              <option value="Combination">Combination</option>
+              <option value="Sensitive">Sensitive</option>
+              <option value="Acne-Prone">Acne-Prone</option>
+              <option value="Mature">Mature</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Minimum Rating</h4>
+            <select id="minRatingSelect" class="select-input">
+              <option value="">Any Rating</option>
+              <option value="4.7">4.7 ★ &amp; up</option>
+              <option value="4.5">4.5 ★ &amp; up</option>
+              <option value="4.0">4.0 ★ &amp; up</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="toggle-check">
+              <input type="checkbox" id="onSaleCheckbox">
+              <span>Special Offers &amp; Discounts Only</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="catalog-toolbar">
+            <div class="toolbar-left">
+              <button type="button" class="btn btn-secondary mobile-filter-btn" id="openMobileFiltersBtn">
+                ☰ Filters
+              </button>
+              <p class="results-summary" id="resultsSummary">Loading collection...</p>
+            </div>
+            <div class="toolbar-right">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" class="select-input">
+                <option value="featured">Sort: Featured &amp; Bestsellers</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating_desc">Highest Rated</option>
+                <option value="discount_desc">Biggest Savings</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-chips" id="activeFilterChips"></div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+          <div class="pagination-bar" id="paginationBar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard View (Visible to Admins) -->
+  <section class="admin-section hidden" id="adminSection" aria-label="Admin Dashboard">
+    <div class="container">
+      <div class="admin-header">
+        <div>
+          <span class="eyebrow">EXECUTIVE OPERATIONS CONSOLE</span>
+          <h1>SmartCart AI Admin Dashboard</h1>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-primary" id="adminOpenAddProductBtn">+ Add New Product</button>
+          <button type="button" class="btn btn-secondary" id="backToStorefrontBtn">← Back to Storefront</button>
+        </div>
+      </div>
+
+      <div class="admin-kpis" id="adminKpis"></div>
+
+      <div class="admin-charts-grid">
+        <div class="admin-card">
+          <h3>Catalog Breakdown by Category</h3>
+          <div id="adminCategoryChart" class="bar-chart"></div>
+        </div>
+        <div class="admin-card">
+          <h3>Top Brands Inventory &amp; Avg Rating</h3>
+          <div id="adminBrandChart" class="bar-chart"></div>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="products">Inventory &amp; Products</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">Orders Management</button>
+        <button type="button" class="admin-tab" data-admin-tab="alerts">Low Stock &amp; Customers</button>
+      </div>
+
+      <div class="admin-tab-panel" id="adminTabProducts">
+        <div class="admin-table-tools">
+          <input type="search" id="adminProductSearch" class="select-input" placeholder="Filter inventory by name, SKU, or brand...">
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Discount</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-panel hidden" id="adminTabOrders">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Promo</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-tab-panel hidden" id="adminTabAlerts">
+        <div class="admin-charts-grid">
+          <div class="admin-card">
+            <h3>Low Stock Alerts (≤ 10 Units)</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>SKU</th><th>Product</th><th>Brand</th><th>Stock</th></tr>
+                </thead>
+                <tbody id="adminLowStockBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Registered Accounts</h3>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Name</th><th>Email</th><th>Role</th><th>Skin Profile</th></tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-logo">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <strong>SmartCart AI Beauty</strong>
+        </div>
+        <p class="footer-copy">
+          Curated prestige skincare, makeup, hair &amp; body rituals, and signature fragrances from 12 global beauty houses—enhanced by database-grounded AI beauty consultations.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-list">
+          <li><a href="#catalogSection">Full Beauty Catalog</a></li>
+          <li><button type="button" class="link-btn" id="footerAiBtn">AI Beauty Concierge</button></li>
+          <li><button type="button" class="link-btn" id="footerAccountBtn">My Account &amp; Orders</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Promo Codes &amp; Demo Access</h4>
+        <p class="footer-note">Promo: <code>GLOW15</code> (15% off) • <code>WELCOME10</code> (10% off)</p>
+        <p class="footer-note">Demo Customer: <code>sophia@smartcart.ai</code> / <code>Beauty@2026</code></p>
+        <p class="footer-note">Demo Admin: <code>admin@smartcart.ai</code> / <code>Admin@2026</code></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Beauty Assistant Trigger -->
+  <button type="button" class="floating-ai-btn" id="floatingAiBtn" aria-label="Open AI Beauty Assistant">
+    <span aria-hidden="true">✨</span>
+    <span>Ask AI Beauty Advisor</span>
+  </button>
+
+  <!-- Native Modal Dialogs -->
+  <!-- 1. Product Detail Dialog -->
+  <dialog id="productDialog" closedby="any" aria-labelledby="pdTitle">
+    <div class="dialog-shell dialog-wide">
+      <button type="button" class="dialog-close" data-close-dialog="productDialog" aria-label="Close product details">✕</button>
+      <div id="productDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- 2. Shopping Bag Drawer Dialog -->
+  <dialog id="cartDialog" class="drawer-dialog" closedby="any" aria-labelledby="cartDialogTitle">
+    <div class="drawer-shell">
+      <div class="drawer-header">
+        <h1 id="cartDialogTitle">Your Shopping Bag</h1>
+        <button type="button" class="dialog-close" data-close-dialog="cartDialog" aria-label="Close shopping bag">✕</button>
+      </div>
+      <div class="shipping-progress" id="shippingProgress"></div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer" id="cartFooter"></div>
+    </div>
+  </dialog>
+
+  <!-- 3. Wishlist Dialog -->
+  <dialog id="wishlistDialog" class="drawer-dialog" closedby="any" aria-labelledby="wishlistDialogTitle">
+    <div class="drawer-shell">
+      <div class="drawer-header">
+        <h1 id="wishlistDialogTitle">Saved Wishlist</h1>
+        <button type="button" class="dialog-close" data-close-dialog="wishlistDialog" aria-label="Close wishlist">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </div>
+  </dialog>
+
+  <!-- 4. Auth & Profile Dialog -->
+  <dialog id="authDialog" closedby="any" aria-labelledby="authDialogTitle">
+    <div class="dialog-shell dialog-medium">
+      <button type="button" class="dialog-close" data-close-dialog="authDialog" aria-label="Close account modal">✕</button>
+      <div id="authDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- 5. Checkout Dialog -->
+  <dialog id="checkoutDialog" closedby="any" aria-labelledby="checkoutDialogTitle">
+    <div class="dialog-shell dialog-wide">
+      <button type="button" class="dialog-close" data-close-dialog="checkoutDialog" aria-label="Close checkout">✕</button>
+      <div id="checkoutDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- 6. AI Beauty Assistant Dialog -->
+  <dialog id="aiDialog" class="drawer-dialog ai-drawer" closedby="any" aria-labelledby="aiDialogTitle">
+    <div class="drawer-shell">
+      <div class="drawer-header ai-header">
+        <div>
+          <h1 id="aiDialogTitle">✨ Veloura AI Beauty Concierge</h1>
+          <small class="ai-subtitle">Connected to live 264-product catalog</small>
+        </div>
+        <div class="ai-header-actions">
+          <button type="button" class="link-btn" id="clearAiChatBtn">Clear</button>
+          <button type="button" class="dialog-close" data-close-dialog="aiDialog" aria-label="Close AI Concierge">✕</button>
+        </div>
+      </div>
+
+      <div class="ai-prompt-chips" id="aiPromptChips">
+        <button type="button" class="chip-btn" data-prompt="Build a hydrating skincare routine for dry skin under $85">Dry Skin Routine &lt;$85</button>
+        <button type="button" class="chip-btn" data-prompt="Best niacinamide or vitamin C serums for dark spots">Brightening Serums</button>
+        <button type="button" class="chip-btn" data-prompt="Compare Rare Beauty and Fenty Beauty blushes">Rare vs Fenty Blush</button>
+        <button type="button" class="chip-btn" data-prompt="Show me luxury fragrances or mists on sale">Fragrances on Sale</button>
+      </div>
+
+      <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+
+      <form class="ai-input-form" id="aiChatForm">
+        <label class="sr-only" for="aiMessageInput">Ask the AI beauty advisor</label>
+        <input
+          type="text"
+          id="aiMessageInput"
+          placeholder="Ask for a skin routine, shade match, or budget picks..."
+          required
+          autofocus
+        >
+        <button type="submit" class="btn btn-primary" id="aiSendBtn">Ask</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 7. Admin Product Editor Dialog -->
+  <dialog id="adminProductDialog" closedby="any" aria-labelledby="adminProductDialogTitle">
+    <div class="dialog-shell dialog-medium">
+      <button type="button" class="dialog-close" data-close-dialog="adminProductDialog" aria-label="Close product editor">✕</button>
+      <h1 id="adminProductDialogTitle">Product Editor</h1>
+      <form id="adminProductForm" class="stack-form">
+        <input type="hidden" id="adminProdId">
+        <div class="form-row-2">
+          <label>Product Name *<input type="text" id="adminProdName" required></label>
+          <label>Brand *<input type="text" id="adminProdBrand" required></label>
+        </div>
+        <div class="form-row-2">
+          <label>Category *
+            <select id="adminProdCategory">
+              <option value="Skincare">Skincare</option>
+              <option value="Makeup">Makeup</option>
+              <option value="Fragrance">Fragrance</option>
+              <option value="Hair & Body">Hair &amp; Body</option>
+            </select>
+          </label>
+          <label>Subcategory *<input type="text" id="adminProdSubcategory" value="Serum" required></label>
+        </div>
+        <div class="form-row-3">
+          <label>Original Price ($) *<input type="number" id="adminProdPrice" step="0.01" min="1" required></label>
+          <label>Discount (%)<input type="number" id="adminProdDiscount" min="0" max="80" value="0"></label>
+          <label>Stock *<input type="number" id="adminProdStock" min="0" value="25" required></label>
+        </div>
+        <div class="form-row-2">
+          <label>Skin Type<input type="text" id="adminProdSkinType" value="All"></label>
+          <label>Shade / Size<input type="text" id="adminProdSize" value="30 ml"></label>
+        </div>
+        <label>Key Ingredients<input type="text" id="adminProdIngredients" value="Hyaluronic Acid, Niacinamide"></label>
+        <label>Description<textarea id="adminProdDescription" rows="3"></textarea></label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close-dialog="adminProductDialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="status"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
